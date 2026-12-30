@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Northstar Curling Club</title>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        height: 100dvh;
+        background: #021820;
+        overflow: hidden;
+      }
+      canvas {
+        width: min(100vw, 177.77778dvh);
+        aspect-ratio: 16/9;
+        touch-action: none;
+        user-select: none;
+      }
+      #rotate { display: none; }
+      @media (aspect-ratio < 1/1) {
+        #rotate {
+          display: block;
+          position: fixed;
+          top: 10vh;
+          color: #ffce61;
+          font: 16px sans-serif;
+          pointer-events: none;
+        }
+      }
+      #status {
+        position: absolute;
+        left: -9999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="rotate">Rotate to landscape for a better view</div>
+    <canvas
+      width="1280"
+      height="720"
+      aria-label="Northstar curling. Enter to play, T for scored practice, V for free practice, U for tutorial, H for rules. Aim with arrows, Space throws and sweeps."
+    ></canvas>
+    <div id="status" aria-live="polite"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
