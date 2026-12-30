@@ -16,7 +16,7 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Fail before packaging an incomplete static export.
 const modules = [
-  'config', 'hud', 'main', 'match', 'overlays', 'paint',
+  'config', 'confirm', 'hud', 'main', 'match', 'overlays', 'paint',
   'physics', 'scenes', 'sheet', 'skip', 'sound',
 ];
 const requiredFiles = ['index.html', ...modules.map(name => 'src/' + name + '.js')];

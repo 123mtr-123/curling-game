@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {game,learn,next,deliver,advance,remaining,protectedLeft,finish,score,manualSweep} from './game/src/match.js'
 import {setupChallenge,evaluateChallenge} from './game/src/challenges.js'
+import {tutorialStep} from './game/src/confirm.js'
 import {scene,auto} from './game/src/scenes.js'
 import {choose,solve} from './game/src/skip.js'
 import {rock,launch,step,predict,range,guard,counts,ringPoints,assist} from './game/src/physics.js'
@@ -361,5 +362,31 @@ test('staged end single scorer and totals, play swept and populated',()=>{
       else assert.equal(g.phase,'over')
     }
   }
+})
+test('title opens tutorial directly',()=>{
+  const g=scene('start')
+  assert.equal(g.phase,'title')
+  for(const id of ['u','tutorial'])assert.equal(tutorialStep(g,id),'tutorial')
+})
+test('paused match requests tutorial confirmation without changes',()=>{
+  const g={...game(1),phase:'aim',paused:true}
+  const before=structuredClone({...g,rng:null})
+  for(const id of ['u','tutorial']){
+    assert.equal(tutorialStep(g,id),'confirm')
+    assert.deepEqual({...g,rng:null},before)
+  }
+})
+test('tutorial confirmation handles choices and blocks other input',()=>{
+  const g={...game(1),phase:'aim',paused:true,confirmTutorial:true}
+  const before=structuredClone({...g,rng:null})
+  for(const [id,result] of Object.entries({confirmYes:'tutorial',confirmNo:'dismiss',escape:'dismiss',u:'ignore',p:'ignore'})){
+    assert.equal(tutorialStep(g,id),result)
+    assert.deepEqual({...g,rng:null},before)
+  }
+})
+test('tutorial shortcut is inactive while aiming or reading rules',()=>{
+  const g={...game(1),phase:'aim',paused:false}
+  assert.equal(tutorialStep(g,'u'),null)
+  assert.equal(tutorialStep({...g,paused:true,rules:true},'u'),null)
 })
 console.log(passed,'passed')

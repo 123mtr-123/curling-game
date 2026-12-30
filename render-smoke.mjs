@@ -85,4 +85,12 @@ for (const text of ["TUTORIAL COMPLETE", "Tutorial complete", "ENTER   /   MAIN 
 for (const text of ["SWEEPING!", "FINAL SCORE"]) assert.ok(!words.includes(text));
 console.log("PASS tutorial completion");
 passed++;
+const paused = { ...game(1), paused: true, confirmTutorial: true };
+words.length = 0;
+draw(canvas, paused);
+for (const text of ["Leave current match and start tutorial?", "Yes", "No"]) assert.ok(words.includes(text));
+for (const text of ["U  Tutorial", "Resume", "Main menu"]) assert.ok(!words.includes(text));
+assert.deepEqual(paused.buttons.map(b => b.id).sort(), ["confirmNo", "confirmYes"]);
+console.log("PASS tutorial confirmation replaces pause menu");
+passed++;
 console.log(passed, "passed");

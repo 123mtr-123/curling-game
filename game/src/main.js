@@ -2,6 +2,7 @@ import {X,hack,clamp,power,presets,dt,thinkTicks} from './config.js'
 import {speed} from './physics.js'
 import {game,next,deliver,advance,manualSweep,learn} from './match.js'
 import {LEVELS,setupChallenge} from './challenges.js'
+import {tutorialStep} from './confirm.js'
 import {scene} from './scenes.js'
 import {choose} from './skip.js'
 import {draw} from './overlays.js'
@@ -53,9 +54,11 @@ function action(id){
   if(id==='f'){timeScale=timeScale===4?1:timeScale*2;return}
   if(id==='m'){muted=!muted;save('mute',+muted);return}
   if(id==='menu'){reset(id);return}
-  if(['u','tutorial'].includes(id)&&!g.rules&&(g.phase==='title'||g.paused)){
-    reset('tutorial');return
-  }
+  const t = tutorialStep(g, id)
+  if (t === 'tutorial') { reset('tutorial'); return }
+  if (t === 'confirm') { g.confirmTutorial = true; return }
+  if (t === 'dismiss') { g.confirmTutorial = false; return }
+  if (t === 'ignore') return
   if(id==='resume'||(g.rules&&['h','escape','enter'].includes(id))){
     if(g.rules)g.rules=false
     else g.paused=false

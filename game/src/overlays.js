@@ -106,6 +106,13 @@ export function draw(c,g){
   if(g.rules||g.paused){
     g.buttons=[]
     box(c,0,0,1280,720,'#001a23a6',0)
+    if(g.confirmTutorial&&!g.rules){
+      card(c,265,190)
+      label(c,'Leave current match and start tutorial?',640,322,21,gold,'center')
+      button(c,g,'confirmYes','Yes',425,365,210,52)
+      button(c,g,'confirmNo','No',645,365,210,52,true)
+      return
+    }
     card(c,124,472)
     label(c,g.rules?'Club rules':'Paused',640,179,36,gold,'center')
     const lines=g.rules?[
